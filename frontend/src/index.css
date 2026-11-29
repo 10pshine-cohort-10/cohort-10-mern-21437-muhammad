@@ -8,6 +8,7 @@
   --accent: #c2410c;
   --accent-hover: #9a3412;
   --accent-soft: #fdeee4;
+  --on-accent: #ffffff;
   --danger: #b42318;
   --danger-soft: #fdecea;
   --success: #067647;
@@ -35,6 +36,8 @@
     --accent: #fb923c;
     --accent-hover: #fdba74;
     --accent-soft: #3a2418;
+    /* the dark theme accent is light, white text on it is hard to read */
+    --on-accent: #1c1310;
     --danger: #f97066;
     --danger-soft: #3b1d1a;
     --success: #47cd89;
@@ -108,7 +111,7 @@ a:hover {
 
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-primary:hover:not(:disabled) {
