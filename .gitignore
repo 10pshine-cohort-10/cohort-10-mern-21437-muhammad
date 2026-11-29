@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+.scannerwork/
+
+.env
+.env.local
+*.log
+
+.DS_Store
+.vscode/
+.idea/
