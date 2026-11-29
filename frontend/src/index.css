@@ -215,3 +215,56 @@ a:hover {
     transform: rotate(360deg);
   }
 }
+
+/* auth pages */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.logo {
+  width: 26px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--accent);
+  box-shadow: inset 0 -8px 0 rgb(0 0 0 / 12%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+}
+
+.auth-card h1 {
+  font-size: 1.5rem;
+}
+
+.auth-card form {
+  margin-top: 1.5rem;
+}
+
+.auth-footer {
+  margin-top: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 0.5rem;
+}
