@@ -2,6 +2,7 @@ import { ChangeEvent, FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../context/authContext';
 import { AuthLayout } from '../components/AuthLayout';
+import { PasswordInput } from '../components/PasswordInput';
 import { errorMessage, fieldErrorsFrom, FieldErrors } from '../utils/errors';
 
 interface Form {
@@ -81,15 +82,25 @@ export default function SignupPage() {
         {fields.map((f) => (
           <div className="field" key={f.key}>
             <label htmlFor={f.key}>{f.label}</label>
-            <input
-              id={f.key}
-              type={f.type}
-              className="input"
-              autoComplete={f.autoComplete}
-              value={form[f.key]}
-              onChange={update(f.key)}
-              aria-invalid={Boolean(errors[f.key])}
-            />
+            {f.type === 'password' ? (
+              <PasswordInput
+                id={f.key}
+                autoComplete={f.autoComplete}
+                value={form[f.key]}
+                onChange={update(f.key)}
+                invalid={Boolean(errors[f.key])}
+              />
+            ) : (
+              <input
+                id={f.key}
+                type={f.type}
+                className="input"
+                autoComplete={f.autoComplete}
+                value={form[f.key]}
+                onChange={update(f.key)}
+                aria-invalid={Boolean(errors[f.key])}
+              />
+            )}
             {errors[f.key] && <span className="field-error">{errors[f.key]}</span>}
           </div>
         ))}

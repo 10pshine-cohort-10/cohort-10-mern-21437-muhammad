@@ -15,5 +15,8 @@ export const authApi = {
 
   me: () => apiRequest<{ user: User; stats: ProfileStats }>('/auth/me'),
 
+  updateProfile: (name: string, email: string) =>
+    apiRequest<{ user: User }>('/auth/me', { method: 'PUT', body: { name, email } }),
+
   logout: () => apiRequest<void>('/auth/logout', { method: 'POST' }),
 };

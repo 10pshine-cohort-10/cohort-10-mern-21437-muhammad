@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../context/authContext';
 import { AuthLayout } from '../components/AuthLayout';
+import { PasswordInput } from '../components/PasswordInput';
 import { errorMessage, fieldErrorsFrom, FieldErrors } from '../utils/errors';
 
 export default function LoginPage() {
@@ -70,14 +71,12 @@ export default function LoginPage() {
 
         <div className="field">
           <label htmlFor="password">Password</label>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
-            className="input"
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            aria-invalid={Boolean(errors.password)}
+            invalid={Boolean(errors.password)}
           />
           {errors.password && <span className="field-error">{errors.password}</span>}
         </div>
