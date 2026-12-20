@@ -1,0 +1,6 @@
+{
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.d.ts"],
+  "all": true,
+  "extension": [".ts"]
+}
