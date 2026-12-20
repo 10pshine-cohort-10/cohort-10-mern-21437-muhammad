@@ -4,6 +4,8 @@
 const config = {
   testEnvironment: 'jsdom',
   passWithNoTests: true,
+  // call counts must not leak from one test into the next
+  clearMocks: true,
   setupFilesAfterEnv: ['<rootDir>/src/test/setupTests.ts'],
   moduleNameMapper: {
     '\\.(css)$': '<rootDir>/src/test/styleMock.ts',

@@ -29,21 +29,30 @@ export class ApiError extends Error {
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   body?: unknown;
+  /** sent as-is instead of JSON, for file uploads */
+  file?: Blob;
   signal?: AbortSignal;
 }
 
-async function send(path: string, { method = 'GET', body, signal }: RequestOptions = {}) {
+function encodeBody(body: unknown, file?: Blob): { payload?: BodyInit; type?: string } {
+  if (file) return { payload: file, type: 'application/octet-stream' };
+  if (body !== undefined) return { payload: JSON.stringify(body), type: 'application/json' };
+  return {};
+}
+
+async function send(path: string, { method = 'GET', body, file, signal }: RequestOptions = {}) {
   const headers: Record<string, string> = {};
   const token = tokenStorage.get();
   if (token) headers.Authorization = `Bearer ${token}`;
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const { payload, type } = encodeBody(body, file);
+  if (type) headers['Content-Type'] = type;
 
   let res: Response;
   try {
     res = await fetch(`${BASE_URL}${path}`, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: payload,
       signal,
     });
   } catch (err) {
